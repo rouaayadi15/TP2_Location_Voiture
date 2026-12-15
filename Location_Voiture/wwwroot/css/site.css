@@ -1,0 +1,211 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* =====================================
+   AUTO ROUA - DESIGN DU TP1
+===================================== */
+
+/* Bannière d'accueil */
+
+main > section.bg-dark {
+    background: linear-gradient(135deg, #0f172a, #16408a);
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+    padding: 70px 25px !important;
+}
+
+    main > section.bg-dark h1 {
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    main > section.bg-dark p {
+        color: #dbeafe;
+        font-size: 18px;
+    }
+
+    /* Bouton de découverte */
+
+    main > section.bg-dark .btn-primary {
+        background-color: #2563eb;
+        border: none;
+        border-radius: 10px;
+        padding: 14px 30px;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+
+        main > section.bg-dark .btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-3px);
+        }
+
+/* Catalogue */
+
+#catalogue {
+    font-family: "Segoe UI", Arial, sans-serif;
+    padding: 25px 0;
+    scroll-margin-top: 80px;
+}
+
+    #catalogue h2 {
+        color: #0f172a;
+        font-size: 34px;
+        font-weight: 700;
+    }
+
+        #catalogue h2::after {
+            content: "";
+            display: block;
+            width: 75px;
+            height: 4px;
+            background-color: #2563eb;
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+
+    /* Cartes des véhicules */
+
+    #catalogue .card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+        background-color: white;
+        box-shadow: 0 5px 18px rgba(15, 23, 42, 0.10) !important;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        #catalogue .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.18) !important;
+        }
+
+    /* Images */
+
+    #catalogue .card-img-top {
+        width: 100%;
+        object-fit: cover;
+    }
+
+    /* Contenu des cartes */
+
+    #catalogue .card-body {
+        padding: 24px;
+    }
+
+    #catalogue .card-title {
+        color: #16408a;
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    #catalogue .card-body p {
+        color: #475569;
+        font-size: 16px;
+    }
+
+    /* Badges */
+
+    #catalogue .badge {
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    /* Prix */
+
+    #catalogue .card-body h3 {
+        color: #16408a !important;
+        font-size: 28px;
+        font-weight: 800;
+        margin-top: 15px;
+    }
+
+    /* Bouton détails */
+
+    #catalogue .btn-outline-primary {
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+        border: 2px solid #2563eb;
+        color: #2563eb;
+        transition: all 0.3s;
+    }
+
+        #catalogue .btn-outline-primary:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+
+    /* Section Pourquoi choisir Auto Roua */
+
+    #catalogue + section {
+        background-color: #f4f7fb !important;
+        border-radius: 18px !important;
+        padding: 50px 20px;
+    }
+
+        #catalogue + section h2 {
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        #catalogue + section h4 {
+            color: #16408a !important;
+            font-weight: 700;
+        }
+
+        #catalogue + section p {
+            color: #475569;
+        }
+
+/* Adaptation aux téléphones */
+
+@media (max-width: 768px) {
+
+    main > section.bg-dark {
+        padding: 40px 15px !important;
+    }
+
+        main > section.bg-dark h1 {
+            font-size: 30px;
+        }
+
+    #catalogue h2 {
+        font-size: 26px;
+    }
+
+    #catalogue .card-body {
+        padding: 18px;
+    }
+}

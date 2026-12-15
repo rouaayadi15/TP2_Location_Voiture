@@ -1,0 +1,142 @@
+﻿@model Location_Voiture.Models.Voiture
+
+@{
+    ViewData["Title"] = "Supprimer une voiture";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h3 class="mb-0">
+                        Supprimer une voiture
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="alert alert-danger">
+
+                        <strong>Attention !</strong>
+
+                        Êtes-vous sûr de vouloir supprimer cette voiture ?
+                        Cette action est irréversible.
+
+                    </div>
+
+                    <h4 class="text-danger mb-4">
+                        @Model.Marque @Model.Modele
+                    </h4>
+
+                    <dl class="row">
+
+                        <dt class="col-sm-4">
+                            Marque
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Marque
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Modèle
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Modele
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Matricule
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Matricule
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Catégorie
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @(Model.CategoryVoiture?.Libelle
+                                ?? "Non catégorisée")
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Année de fabrication
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.Annee
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Prix par jour
+                        </dt>
+
+                        <dd class="col-sm-8">
+                            @Model.PrixJour.ToString("N2") TND
+                        </dd>
+
+                        <dt class="col-sm-4">
+                            Disponibilité
+                        </dt>
+
+                        <dd class="col-sm-8">
+
+                            @if (Model.EstDisponible)
+                            {
+                                <span class="badge bg-success">
+                                    Disponible
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    En location
+                                </span>
+                            }
+
+                        </dd>
+
+                    </dl>
+
+                    <hr />
+
+                    <form asp-action="Delete" method="post">
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-action="Index"
+                               class="btn btn-secondary">
+                                Annuler
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+                                Confirmer la suppression
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

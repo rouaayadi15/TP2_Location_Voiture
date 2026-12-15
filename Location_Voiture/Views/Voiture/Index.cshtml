@@ -1,0 +1,135 @@
+﻿@model IEnumerable<Location_Voiture.Models.Voiture>
+
+@{
+    ViewData["Title"] = "Flotte de véhicules";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Flotte de véhicules</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Ajouter une voiture
+        </a>
+
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Fermer">
+            </button>
+
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Aucune voiture enregistrée pour le moment.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-striped table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Véhicule</th>
+                        <th>Matricule</th>
+                        <th>Catégorie</th>
+                        <th>Année</th>
+                        <th>Prix / Jour</th>
+                        <th>Disponibilité</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    @item.Marque @item.Modele
+                                </strong>
+                            </td>
+
+                            <td>
+                                @item.Matricule
+                            </td>
+
+                            <td>
+                                @(item.CategoryVoiture?.Libelle
+                                    ?? "Non catégorisée")
+                            </td>
+
+                            <td>
+                                @item.Annee
+                            </td>
+
+                            <td>
+                                @item.PrixJour.ToString("N2") TND
+                            </td>
+
+                            <td>
+                                @if (item.EstDisponible)
+                                {
+                                    <span class="badge bg-success">
+                                        Disponible
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        En location
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-info btn-sm">
+                                    Détails
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm">
+                                    Modifier
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-danger btn-sm">
+                                    Supprimer
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

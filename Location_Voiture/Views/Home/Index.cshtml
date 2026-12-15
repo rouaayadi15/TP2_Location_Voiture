@@ -1,0 +1,235 @@
+﻿@model IEnumerable<Location_Voiture.Models.Voiture>
+
+@{
+    ViewData["Title"] = "Accueil";
+}
+
+<!-- Bannière d'accueil -->
+
+<section class="bg-dark text-white text-center py-5 rounded-3 mb-5">
+
+    <div class="container">
+
+        <h1 class="display-4 fw-bold">
+            Bienvenue chez Auto Roua
+        </h1>
+
+        <p class="lead mt-3">
+            Votre partenaire de confiance pour la location de voitures
+            en Tunisie.
+        </p>
+
+        <p>
+            Découvrez des véhicules adaptés à vos déplacements
+            professionnels et personnels.
+        </p>
+
+        <a href="#catalogue"
+           class="btn btn-primary btn-lg mt-3 px-4">
+            Découvrir nos véhicules
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Catalogue dynamique -->
+
+<section id="catalogue" class="mb-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold">
+            Notre catalogue de véhicules
+        </h2>
+
+        <p class="text-muted">
+            Choisissez la voiture qui correspond à vos besoins.
+        </p>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+
+            Aucun véhicule disponible dans notre catalogue
+            pour le moment.
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var voiture in Model)
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="card h-100 shadow-sm border-0">
+
+                        <!-- Image de la catégorie -->
+
+                        @if (!string.IsNullOrEmpty(
+                            voiture.CategoryVoiture?.ImageUrl))
+                        {
+                            <img src="@voiture.CategoryVoiture.ImageUrl"
+                                 class="card-img-top"
+                                 alt="Catégorie @voiture.CategoryVoiture.Libelle"
+                                 style="height:220px; object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <div class="bg-light d-flex
+                                        justify-content-center
+                                        align-items-center"
+                                 style="height:220px;">
+
+                                <span class="text-muted">
+                                    Image indisponible
+                                </span>
+
+                            </div>
+                        }
+
+                        <div class="card-body d-flex flex-column">
+
+                            <!-- Marque et modèle -->
+
+                            <h4 class="card-title fw-bold">
+
+                                @voiture.Marque @voiture.Modele
+
+                            </h4>
+
+                            <!-- Catégorie et disponibilité -->
+
+                            <div class="d-flex justify-content-between
+                                        align-items-center mb-3">
+
+                                <span class="badge bg-primary">
+
+                                    @(voiture.CategoryVoiture?.Libelle
+                                        ?? "Non catégorisée")
+
+                                </span>
+
+                                @if (voiture.EstDisponible)
+                                {
+                                    <span class="badge bg-success">
+                                        Disponible
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        En location
+                                    </span>
+                                }
+
+                            </div>
+
+                            <hr />
+
+                            <!-- Informations du véhicule -->
+
+                            <p>
+                                <strong>Matricule :</strong>
+                                @voiture.Matricule
+                            </p>
+
+                            <p>
+                                <strong>Année :</strong>
+                                @voiture.Annee
+                            </p>
+
+                            <!-- Tarif journalier -->
+
+                            <div class="mt-auto">
+
+                                <h3 class="text-primary fw-bold">
+
+                                    @voiture.PrixJour.ToString("N2") TND
+
+                                    <small class="fs-6 text-muted">
+                                        / jour
+                                    </small>
+
+                                </h3>
+
+                                <a asp-controller="Voiture"
+                                   asp-action="Details"
+                                   asp-route-id="@voiture.Id"
+                                   class="btn btn-outline-primary w-100 mt-3">
+
+                                    Voir les détails
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</section>
+
+<!-- Présentation des services -->
+
+<section class="bg-light rounded-3 py-5 mb-5">
+
+    <div class="container text-center">
+
+        <h2 class="fw-bold mb-4">
+            Pourquoi choisir Auto Roua ?
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <h4 class="text-primary">
+                    Large choix
+                </h4>
+
+                <p>
+                    Des voitures adaptées à tous vos besoins.
+                </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h4 class="text-primary">
+                    Tarifs compétitifs
+                </h4>
+
+                <p>
+                    Des prix accessibles et transparents.
+                </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h4 class="text-primary">
+                    Service client
+                </h4>
+
+                <p>
+                    Une équipe à votre écoute pour vous accompagner.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
